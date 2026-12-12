@@ -1,0 +1,10 @@
+{
+  "sha256": "a3a76ab3f99faeddfc3ad12b39ad9da4de7466c78f0c70be83647ab52cf15d15",
+  "terms": {
+    "jobId": "TG-103",
+    "payer": "0xd75B276783f1bED75043abc9f529a899860600bE",
+    "payee": "0xe4e8536D6d0eEe899640Fa4ACa86e16018fF5701",
+    "amountMicroUsdc": "250000"
+  },
+  "approvedAt": "2026-12-11T13:43:36.790Z"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "correction-desk-arc",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {"test": "node --test", "arc": "node cli.mjs"},
+  "dependencies": {"ethers": "6.17.0"}
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "Tideglass Ferry / morning crossings",
+  "version": 1,
+  "synthetic": true,
+  "columns": ["Trip", "Depart", "Crossing (min)", "Arrive"],
+  "rows": [
+    ["TG-101", "08:10", 15, "08:25"],
+    ["TG-102", "08:55", 20, "09:15"],
+    ["TG-103", "09:40", 18, "10:58"],
+    ["TG-104", "10:25", 22, "10:47"]
+  ]
+}

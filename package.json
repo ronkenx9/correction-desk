@@ -1,0 +1,16 @@
+{
+  "name": "tideglass-correction-desk",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.mjs",
+    "start:testnet": "DESK_MODE=testnet DESK_DIR=evidence/testnet node server.mjs",
+    "verify:testnet": "DESK_DIR=evidence/testnet node desk.mjs verify",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "DESK_LIVE=1 node --test test/live.test.mjs",
+    "test:all": "npm test && npm --prefix storage test && npm --prefix arc test"
+  }
+}

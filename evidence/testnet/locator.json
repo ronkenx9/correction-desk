@@ -1,0 +1,10 @@
+{
+  "network": "testnet",
+  "publicationId": "0x93752accfcbb0285338d4b3de2308bebf37faee757453aba1883cf821d4bf0b3",
+  "collection": "corrections",
+  "entryId": 1,
+  "revision": 0,
+  "blobObjectId": "0xc93317cc952148f835bb4d25afc07e01f236c13595f839c5670f520b4a134c0c",
+  "blobId": "YJeXxpSrwJqDq7b8UgKQmkunMogn6YyzFTNfVFCZgUM",
+  "sha256": "a3a76ab3f99faeddfc3ad12b39ad9da4de7466c78f0c70be83647ab52cf15d15"
+}

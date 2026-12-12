@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Correction Desk · Tideglass Ferry</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <!-- Review the changed cell, approve the revision, store it, pay and recheck both records.
+       The HTTP API is the sole source of case state. Testnet is read-only in the browser. -->
+  <header>
+    <div class="mast wrap">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="3" fill="currentColor"/><g fill="none" stroke="#f6f5ef" stroke-width="2.3"><path d="M8 9h12M8 15h7M8 21h5m3-1 3 3 6-9"/></g></svg>
+        Correction Desk
+      </div>
+      <span class="badge" id="mode">Connecting</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="loading" role="status">Opening the case file…</div>
+    <button type="button" id="reload" hidden>Reload case</button>
+    <div id="workbench" hidden>
+      <div class="heading">
+        <div class="kicker"><span class="rule"></span> Editorial workbench <span>/</span> Case file</div>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+      </div>
+      <div class="layout">
+        <section class="sheet" aria-labelledby="ledger-title">
+          <div class="sheet-head"><div class="kicker">Exhibit A <span>/</span> Trip ledger</div><span class="folio" id="case-id">01 / 01</span></div>
+          <div class="sheet-body">
+            <h2 id="ledger-title">The arrival correction</h2>
+            <div class="callout">
+              <div class="kicker" id="change-label">Arrival time</div>
+              <div class="change"><del id="old-time"></del><span aria-hidden="true">→</span><ins id="new-time"></ins></div>
+              <p id="calculation"></p>
+            </div>
+            <div class="table-bar"><h3>Trip ledger</h3><div class="segments" role="group" aria-label="Ledger view">
+              <button type="button" data-view="diff" aria-pressed="true">Diff</button>
+              <button type="button" data-view="source" aria-pressed="false">Source</button>
+              <button type="button" data-view="corrected" aria-pressed="false">Revised</button>
+            </div></div>
+            <div class="table-scroll"><table id="ledger" aria-label="Trip ledger differences"></table></div>
+            <div class="note"><span class="kicker">Contributor note</span><p id="note"></p></div>
+          </div>
+        </section>
+        <aside class="side">
+          <section class="panel" aria-labelledby="workflow-title">
+            <div class="panel-head"><div class="kicker">Editor controls</div><h2 id="workflow-title">Review &amp; release</h2></div>
+            <div class="context" id="context"></div>
+            <ol id="steps"></ol>
+            <div class="buttons"><button type="button" id="next" class="primary"></button><button type="button" id="verify">Recheck evidence</button></div>
+            <p id="feedback" role="status" aria-live="polite"></p>
+          </section>
+          <details id="lab"><summary>Rehearsal tools</summary><div class="lab-inner">
+            <label for="fault">Simulate one failure</label>
+            <select id="fault"><option value="">No failure</option><option value="storage">Next storage attempt</option><option value="payment">Next payment attempt</option></select>
+            <p>The selected attempt will fail once. Retry to continue.</p>
+            <button type="button" id="reset">Reset rehearsal</button>
+          </div></details>
+        </aside>
+      </div>
+      <section id="evidence" aria-labelledby="proof-title">
+        <div class="kicker"><span class="rule"></span> Evidence register</div>
+        <h2 id="proof-title">Two independent records</h2>
+        <p id="proof-context"></p>
+        <div class="proof-grid" id="proofs"></div>
+        <div class="fingerprint"><div class="kicker">Revision fingerprint <span>/</span> SHA-256</div><code id="fingerprint"></code></div>
+      </section>
+      <footer><span>Correction Desk</span><span>Original fictional dataset · Tideglass Ferry</span></footer>
+    </div>
+  </main>
+</body>
+</html>
