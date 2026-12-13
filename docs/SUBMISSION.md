@@ -66,7 +66,7 @@ Links to paste into the form:
 | Field | Value |
 |---|---|
 | Repository | `https://github.com/ronkenx9/correction-desk` |
-| Live demo | the Render URL once deployed (see `docs/DEPLOY.md`) |
+| Live demo | the Hugging Face Space linked at the top of the README |
 | Video | `docs/demo.mp4` in the repository, or an upload of the same file if the form wants a video host link |
 | Arc transaction | `https://explorer.testnet.arc.io/tx/0xe493a434bd8d32fd20bd740ee7284d94a17caa39b54e8d5a0f075196e094ac86` |
 | Walrus blob object | `https://suiscan.xyz/testnet/object/0xc93317cc952148f835bb4d25afc07e01f236c13595f839c5670f520b4a134c0c` |
@@ -74,7 +74,7 @@ Links to paste into the form:
 Before sending:
 
 - [ ] The repository is public and its README renders with the screenshot.
-- [ ] The live demo opens and both cards reach `verified` and `paid`. On a free instance the first load after idle takes a few minutes; open it once shortly before judging.
+- [ ] The live demo opens and both cards reach `verified` and `paid`. A free Space goes to sleep after about two days without visits and has to restart on the next one; open it once shortly before judging.
 - [ ] `npm run verify:testnet` still reports `verified` and `paid` (a testnet reset would break this; nothing can be done about one).
 - [ ] The cutoff time and timezone on 13 December are confirmed.
 - [ ] Team, contact and track fields are filled in.

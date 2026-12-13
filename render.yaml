@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: correction-desk
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile
-    healthCheckPath: /healthz
-    autoDeploy: false

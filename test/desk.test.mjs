@@ -6,7 +6,7 @@ import {join, relative, isAbsolute} from 'node:path';
 import {fingerprint, caseId} from '../lib/case.mjs';
 import {rehearsal} from '../lib/rehearsal.mjs';
 import {liveReader, pin} from '../lib/live.mjs';
-import {serve, settings} from '../server.mjs';
+import {serve, settings, embedder} from '../server.mjs';
 import {request} from 'node:http';
 
 const dirs = [];
@@ -264,6 +264,26 @@ describe('public read-only hosting', () => {
     assert.deepEqual(settings({DESK_MODE: 'testnet', DESK_BIND: '0.0.0.0', RENDER_EXTERNAL_HOSTNAME: 'desk.onrender.com', PORT: '10000'}),
       {mode: 'testnet', publicHost: 'desk.onrender.com', bind: '0.0.0.0', port: 10000});
     assert.equal(settings({DESK_MODE: 'testnet', DESK_PUBLIC_HOST: 'a.example', RENDER_EXTERNAL_HOSTNAME: 'b.onrender.com'}).publicHost, 'a.example');
+  });
+
+  it('takes its host from a Hugging Face Space and lets only huggingface.co frame it there', async () => {
+    const env = {DESK_MODE: 'testnet', DESK_BIND: '0.0.0.0', SPACE_HOST: 'owner-correction-desk.hf.space', PORT: '7860'};
+    const {publicHost} = settings(env);
+    assert.equal(publicHost, 'owner-correction-desk.hf.space');
+    assert.throws(() => settings({SPACE_HOST: 'owner-correction-desk.hf.space'}), /only allowed with DESK_MODE=testnet/);
+    assert.equal(embedder(env, publicHost), 'https://huggingface.co');
+    assert.equal(embedder({...env, DESK_PUBLIC_HOST: 'a.example'}, 'a.example'), undefined);
+    assert.equal(embedder({}, undefined), undefined);
+    const csp = async embed => {
+      const server = serve({peek: () => ({})}, publicHost, embed);
+      await new Promise(r => server.listen(0, '127.0.0.1', r));
+      try {
+        const res = await fetch(`http://127.0.0.1:${server.address().port}/healthz`);
+        return res.headers.get('content-security-policy');
+      } finally { await new Promise(r => server.close(r)); }
+    };
+    assert.match(await csp(embedder(env, publicHost)), /frame-ancestors https:\/\/huggingface\.co;/);
+    assert.match(await csp(undefined), /frame-ancestors 'none';/);
   });
 });
 

@@ -16,34 +16,37 @@ npm run start:testnet           # live read-only view of evidence/testnet
 
 The hosted copy is the testnet view only. It holds no wallet, and every HTTP action except `verify` is refused, so a visitor cannot approve, publish or pay. Rehearsal mode is not for public hosting: it has one shared state and a reset button, and the server refuses a public host or a non-loopback bind outside testnet mode.
 
-### Render (what the repository is set up for)
+### Hugging Face Spaces (what the repository is set up for)
 
-1. Sign in at `https://render.com` with the GitHub account that owns this repository.
-2. Open `https://render.com/deploy?repo=https://github.com/ronkenx9/correction-desk` and apply the blueprint. It reads `render.yaml`, builds the `Dockerfile` and starts one free web service.
-3. Open the `onrender.com` URL Render shows. The server takes its public hostname from Render's `RENDER_EXTERNAL_HOSTNAME`, so nothing needs configuring.
+The YAML header at the top of `README.md` configures a Docker Space: `sdk: docker`, `app_port: 7860`. The image listens on 7860.
 
-The blueprint sets `autoDeploy: false`: later pushes do not change the running demo until someone redeploys by hand.
+```bash
+hf auth login                                   # a token with the Write role
+hf repos create spaces/<user>/correction-desk --space-sdk docker --public --flavor cpu-basic
+git archive --format=tar --prefix=space/ HEAD | tar -x -C /tmp
+hf upload spaces/<user>/correction-desk /tmp/space .
+```
 
-What to expect on the free plan (0.1 CPU, 512 MB):
+`hf upload` is used instead of `git push` because the Hub refuses binary files (the screenshots and the recording) pushed as plain git objects. The Space builds the `Dockerfile` and serves it at `https://<user>-correction-desk.hf.space`.
 
-- After 15 idle minutes Render stops the service. The next visit waits about a minute on Render's own loading page.
-- The page then opens at once, showing the recorded locator and transaction marked `checking`, with working explorer links.
-- The live check then takes about 20 seconds. That figure comes from running this image locally under the same limits (`docker run --read-only --cpus 0.1 --memory 512m`), not from Render itself.
+Nothing needs configuring. Inside a Space the server takes its public hostname from the `SPACE_HOST` variable the platform sets, and in that case alone it lets `https://huggingface.co` show the page in a frame, which is how the Space page displays an app. Everywhere else framing stays forbidden.
 
-The image reads the stored bytes through a public Walrus aggregator (`WALRUS_READ=aggregator`) and the page says so. Under 0.1 CPU the direct read from storage nodes took three to four minutes and failed three times out of four with "unable to retrieve enough slivers", so it is not used on the hosted copy. Certification and the paid term are still read from Sui either way. On a host with a full CPU, set `WALRUS_READ=storage-nodes` to get the direct read, which is what the local commands do.
+The page opens at once, showing the recorded locator and transaction marked `checking`, with working explorer links, and updates itself when the live check returns.
+
+The image reads the stored bytes through a public Walrus aggregator (`WALRUS_READ=aggregator`) and the page says so. Certification and the paid term are still read from Sui either way. Two reasons: Hugging Face documents that Spaces can only make outbound connections on ports 80, 443 and 8080, while the direct read talks to storage nodes on other ports (the direct read was not tried on a Space); and in a local container limited to 0.1 CPU the direct read took three to four minutes and failed three times out of four with "unable to retrieve enough slivers". On a host with a full CPU and unrestricted outbound ports, set `WALRUS_READ=storage-nodes` to get the direct read, which is what the local commands do.
 
 ### Any other container host
 
 ```bash
 docker build -t correction-desk .
-docker run --read-only -p 10000:10000 -e DESK_PUBLIC_HOST=desk.example.org correction-desk
+docker run --read-only -p 7860:7860 -e DESK_PUBLIC_HOST=desk.example.org correction-desk
 ```
 
 | Variable | Meaning |
 |---|---|
-| `DESK_PUBLIC_HOST` | The public hostname. Required when binding beyond loopback. Requests for any other host get 403, and browser actions must come from `https://<that host>` |
+| `DESK_PUBLIC_HOST` | The public hostname; defaults to `SPACE_HOST` on Hugging Face. Required when binding beyond loopback. Requests for any other host get 403, and browser actions must come from `https://<that host>` |
 | `DESK_BIND` | Listen address. The image sets `0.0.0.0`; the default is `127.0.0.1` |
-| `PORT` | Listen port. The image sets 10000 |
+| `PORT` | Listen port. The image sets 7860 |
 | `WALRUS_READ` | `aggregator` (the image's setting) or `storage-nodes` (the default elsewhere) |
 
 The host must terminate TLS. Most pass the public `Host` header through; a proxy that rewrites it to `localhost` also works, because browser actions are accepted from `https://<DESK_PUBLIC_HOST>` either way. The direct read also needs outbound connections on arbitrary ports, because it talks to Walrus storage nodes; aggregator mode needs only HTTPS. `GET /healthz` answers 200 without touching the network. The live checks run one at a time and at most once every ten seconds however many visitors press recheck.
