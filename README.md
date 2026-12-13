@@ -6,7 +6,7 @@ Everything here is a hackathon demo on **testnets** with a **synthetic** dataset
 
 ![The testnet view: a verified stored revision beside a verified payment](docs/img/testnet-evidence.png)
 
-An 87-second captioned screen recording is in [docs/demo.mp4](docs/demo.mp4).
+A 77-second captioned explainer is in [docs/explainer.mp4](docs/explainer.mp4): the problem, the three steps, then real footage of the testnet view. The full 87-second screen recording is in [docs/demo.mp4](docs/demo.mp4).
 
 ## What a judge can check in a minute
 
