@@ -1,15 +1,3 @@
----
-title: Correction Desk
-emoji: 🧾
-colorFrom: gray
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
-short_description: Paid data correction, checked on Walrus and Arc testnets
----
-
 # Correction Desk
 
 An editor reviews one contributor correction to a small public dataset, approves the exact bytes, and pays for that revision. The payment names the revision's fingerprint, so anyone can check which bytes were paid for.
@@ -94,7 +82,7 @@ A memo is not an on-chain uniqueness lock. Someone else can send a second real t
 
 ## Hosting the read-only view
 
-The `Dockerfile` runs the testnet view and nothing else: no wallet, no write path, a read-only filesystem is enough. It fetches the stored bytes through a public aggregator rather than from storage nodes directly, and the page labels that. The YAML header at the top of this file is the configuration for a Hugging Face Docker Space. Steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
+The `Dockerfile` runs the testnet view and nothing else: no wallet, no write path, a read-only filesystem is enough. To suit small free instances it fetches the stored bytes through a public aggregator rather than from storage nodes directly, and the page labels that. `render.yaml` deploys it on Render. Steps and measured timings are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Layout
 
@@ -109,7 +97,7 @@ storage/    Morse/Walrus publish and verify
 arc/        Arc USDC memo payment and receipt verification
 test/       desk tests
 docs/       evidence, deployment notes, submission draft, recording
-Dockerfile  read-only testnet view as a container (a Hugging Face Docker Space)
+Dockerfile  read-only testnet view as a container; render.yaml deploys it
 ```
 
 ## Licence

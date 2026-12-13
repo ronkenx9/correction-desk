@@ -13,7 +13,7 @@ COPY fixtures fixtures
 COPY evidence evidence
 COPY storage storage
 COPY arc arc
-ENV DESK_MODE=testnet DESK_DIR=/app/evidence/testnet DESK_BIND=0.0.0.0 PORT=7860 WALRUS_READ=aggregator
+ENV DESK_MODE=testnet DESK_DIR=/app/evidence/testnet DESK_BIND=0.0.0.0 PORT=10000 WALRUS_READ=aggregator
 USER node
-EXPOSE 7860
+EXPOSE 10000
 CMD ["node", "server.mjs"]
